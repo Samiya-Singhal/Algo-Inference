@@ -11,6 +11,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from driver import load_context, make_engine, replay  # noqa: E402
 
+import os
+MIN_LEN = int(os.environ.get('MIN_LEN', 1))
 LENGTHS = [1, 2, 3, 127, 128, 129, 255, 256, 257, 511, 767, 768]
 
 
@@ -21,10 +23,10 @@ def gen_trace(rng, pool):
         if prev and rng.random() < 0.25:                   # repeated / shared-prefix / near-match prompt
             p = list(prev)
             if rng.random() < 0.5:
-                p = p[:rng.randint(1, len(p))] + pool[rng.randrange(len(pool)):][:rng.randint(0, 40)]
+                p = p[:rng.randint(min(MIN_LEN, len(p)), len(p))] + pool[rng.randrange(len(pool)):][:rng.randint(0, 40)]
                 p = p[:768] or [pool[0]]
         else:
-            ln = rng.choice(LENGTHS) if rng.random() < 0.7 else rng.randint(1, 768)
+            ln = rng.choice([l for l in LENGTHS if l >= MIN_LEN]) if rng.random() < 0.7 else rng.randint(MIN_LEN, 768)
             s = rng.randrange(len(pool))
             p = (pool[s:] + pool)[:ln]
         prev = p
@@ -55,6 +57,10 @@ def main():
                 print(f"   {k}: prompt_len={plen} first mismatch at output position {i}")
             bad += len(wrong)
     print("ALL EXACT" if bad == 0 else f"{bad} mismatching requests")
+
+
+if __name__ == "__main__":
+    main()
 
 
 if __name__ == "__main__":
