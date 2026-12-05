@@ -2,6 +2,9 @@
 
 Mechanism (toggle): `batched`. optimized -> batched=True (all decoding requests share ONE forward);
 ablation -> batched=False (one forward per decoding request, same code path, same KV layout).
+Tie guard (batched only): batched matmuls differ from HF's one-row matmuls in the last FP16 bit, which can
+flip the argmax when the top-2 logits are nearly tied. If a row's top-2 gap <= tie_margin, that row is
+recomputed alone on the exact one-row path (which also rewrites its K/V at this position) before committing.
 Scheduling order is identical to the baseline: decode first, then one 128-token chunk for the oldest
 request in prefill. Prefill chunk boundaries are the same as the baseline/oracle (multiples of 128).
 
@@ -31,10 +34,11 @@ class _Req:
 
 
 class OptimizedEngine:
-    def __init__(self, context, batched=True, chunk=CHUNK):
+    def __init__(self, context, batched=True, chunk=CHUNK, tie_margin=0.1):
         self.lm = context.target
         self.dev = context.device
         self.batched = batched
+        self.tie_margin = tie_margin
         self.chunk = chunk
         cfg = self.lm.config
         self.nh, self.nkv = cfg.num_attention_heads, cfg.num_key_value_heads
@@ -52,7 +56,7 @@ class OptimizedEngine:
         self._ar = torch.arange(self._V, device=self.dev)
         self.queue, self.active = [], []
         self.free = list(range(self.max_active))
-        self.stats = {"decode_forwards": 0, "decode_rows": 0, "prefill_forwards": 0}
+        self.stats = {"decode_forwards": 0, "decode_rows": 0, "prefill_forwards": 0, "tie_fallbacks": 0}
 
     @torch.inference_mode()
     def _forward(self, ids, pos, slots, slot_list, lens, start, head=True):
@@ -104,10 +108,14 @@ class OptimizedEngine:
             return None
         return self.lm.lm_head(m.norm(h[:, -1]))
 
-    def _pick(self, logits):
-        """Lowest-ID argmax per row, one host sync."""
+    def _pick(self, logits, want_gap=False):
+        """Lowest-ID argmax per row (one host sync). Optionally also the top-2 logit gap per row."""
         mx = logits.max(dim=1, keepdim=True).values
-        return torch.where(logits == mx, self._ar, self._V).min(dim=1).values.tolist()
+        idx = torch.where(logits == mx, self._ar, self._V).min(dim=1).values
+        if not want_gap:
+            return idx.tolist()
+        top2 = logits.topk(2, dim=1).values.float()
+        return idx.tolist(), (top2[:, 0] - top2[:, 1]).tolist()
 
     @staticmethod
     def _commit(r, tok, emit):
@@ -127,11 +135,23 @@ class OptimizedEngine:
             p = [len(r.prompt) + r.emitted - 1 for r in g]
             pos = torch.tensor([[x] for x in p], device=self.dev)
             slots = torch.tensor([r.slot for r in g], device=self.dev)
-            toks = self._pick(self._forward(ids, pos, slots, [r.slot for r in g],
-                                            [x + 1 for x in p], 1))
+            guard = self.batched and len(g) > 1 and self.tie_margin >= 0
+            res = self._pick(self._forward(ids, pos, slots, [r.slot for r in g],
+                                           [x + 1 for x in p], 1), want_gap=guard)
+            toks, gaps = res if guard else (res, None)
             self.stats["decode_forwards"] += 1
             self.stats["decode_rows"] += len(g)
-            for r, t in zip(g, toks):
+            risky = []
+            for i, r in enumerate(g):
+                if guard and gaps[i] <= self.tie_margin:
+                    risky.append(i)                      # near-tie: do not trust the batched result
+                else:
+                    self._commit(r, toks[i], emit)
+            for i in risky:                              # exact one-row recompute, commit after the others
+                r = g[i]
+                t = self._pick(self._forward(ids[i:i + 1], pos[i:i + 1], slots[i:i + 1],
+                                             [r.slot], [p[i] + 1], 1))[0]
+                self.stats["tie_fallbacks"] += 1
                 self._commit(r, t, emit)
 
         r = next((q for q in self.active if q.pos < len(q.prompt)), None)
