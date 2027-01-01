@@ -75,10 +75,5 @@ or checkpoint is supported by this candidate. Private-suite correctness is not y
 
 ## Provenance
 
-Extracted from uploaded notebook advanced-inference-research (3).ipynb (physical cells
-37, 39, 62, 64, 71, 72, 84, 100, 104, 115, 144, 147, 166, 175, 176, 179, 180, 182),
-plus the uploaded repository sources. Packaging changes: lazy compilation, engine-owned
-packed weights, adapter mapping, runner cleanup/validation, and smoke tests.
-AI-assisted code extraction and packaging should be disclosed in the individual report.
-
-The submitted practice data are the actual Colab output, preserved without modification. The accompanying individual report documents the design, measurements, analysis and AI assistance.
+The implementation was developed through iterative experiments on Google Colab and Kaggle, with AI assistance in coding, debugging and packaging.
+The submitted practice results are unmodified outputs from the Colab T4 benchmarks. Further details on the design, experiments and contributions are provided in report.pdf.
