@@ -1,0 +1,266 @@
+Captured 7/28 layers
+Captured 14/28 layers
+Captured 21/28 layers
+Captured 28/28 layers
+Captured prefill: (0, 128, 128, False)
+Captured prefill: (0, 128, 128, True)
+Captured prefill: (128, 128, 256, False)
+Captured prefill: (128, 128, 256, True)
+Captured prefill: (256, 128, 384, False)
+Captured prefill: (256, 128, 384, True)
+Captured prefill: (384, 128, 512, False)
+Captured prefill: (384, 128, 512, True)
+Captured prefill: (512, 128, 640, False)
+Captured prefill: (512, 128, 640, True)
+Captured prefill: (640, 128, 768, False)
+Captured prefill: (640, 128, 768, True)
+Captured Exact Head V3: 1
+Captured Exact Head V3: 2
+Captured Exact Head V3: 3
+Captured Exact Head V3: 4
+Exact MLP group captured: 2 | Layers: 28
+Exact MLP group captured: 3 | Layers: 28
+Exact MLP group captured: 4 | Layers: 28
+Extra prefill graphs: 8
+Extra capture time: 1412.718 ms
+Extra allocated memory: 2.343 MiB
+seed 0 n=13 optimized: 13/13 exact
+Captured 7/28 layers
+Captured 14/28 layers
+Captured 21/28 layers
+Captured 28/28 layers
+Captured prefill: (0, 128, 128, False)
+Captured prefill: (0, 128, 128, True)
+Captured prefill: (128, 128, 256, False)
+Captured prefill: (128, 128, 256, True)
+Captured prefill: (256, 128, 384, False)
+Captured prefill: (256, 128, 384, True)
+Captured prefill: (384, 128, 512, False)
+Captured prefill: (384, 128, 512, True)
+Captured prefill: (512, 128, 640, False)
+Captured prefill: (512, 128, 640, True)
+Captured prefill: (640, 128, 768, False)
+Captured prefill: (640, 128, 768, True)
+Captured batched head: 2
+Captured batched head: 3
+Captured batched head: 4
+Exact MLP group captured: 2 | Layers: 28
+Exact MLP group captured: 3 | Layers: 28
+Exact MLP group captured: 4 | Layers: 28
+Extra prefill graphs: 8
+Extra capture time: 1132.441 ms
+Extra allocated memory: 2.343 MiB
+seed 0 n=13 ablation: 13/13 exact
+Captured 7/28 layers
+Captured 14/28 layers
+Captured 21/28 layers
+Captured 28/28 layers
+Captured prefill: (0, 128, 128, False)
+Captured prefill: (0, 128, 128, True)
+Captured prefill: (128, 128, 256, False)
+Captured prefill: (128, 128, 256, True)
+Captured prefill: (256, 128, 384, False)
+Captured prefill: (256, 128, 384, True)
+Captured prefill: (384, 128, 512, False)
+Captured prefill: (384, 128, 512, True)
+Captured prefill: (512, 128, 640, False)
+Captured prefill: (512, 128, 640, True)
+Captured prefill: (640, 128, 768, False)
+Captured prefill: (640, 128, 768, True)
+Captured Exact Head V3: 1
+Captured Exact Head V3: 2
+Captured Exact Head V3: 3
+Captured Exact Head V3: 4
+Exact MLP group captured: 2 | Layers: 28
+Exact MLP group captured: 3 | Layers: 28
+Exact MLP group captured: 4 | Layers: 28
+Extra prefill graphs: 8
+Extra capture time: 1109.48 ms
+Extra allocated memory: 2.343 MiB
+seed 1 n=5 optimized: 5/5 exact
+Captured 7/28 layers
+Captured 14/28 layers
+Captured 21/28 layers
+Captured 28/28 layers
+Captured prefill: (0, 128, 128, False)
+Captured prefill: (0, 128, 128, True)
+Captured prefill: (128, 128, 256, False)
+Captured prefill: (128, 128, 256, True)
+Captured prefill: (256, 128, 384, False)
+Captured prefill: (256, 128, 384, True)
+Captured prefill: (384, 128, 512, False)
+Captured prefill: (384, 128, 512, True)
+Captured prefill: (512, 128, 640, False)
+Captured prefill: (512, 128, 640, True)
+Captured prefill: (640, 128, 768, False)
+Captured prefill: (640, 128, 768, True)
+Captured batched head: 2
+Captured batched head: 3
+Captured batched head: 4
+Exact MLP group captured: 2 | Layers: 28
+Exact MLP group captured: 3 | Layers: 28
+Exact MLP group captured: 4 | Layers: 28
+Extra prefill graphs: 8
+Extra capture time: 1155.417 ms
+Extra allocated memory: 2.343 MiB
+seed 1 n=5 ablation: 5/5 exact
+Captured 7/28 layers
+Captured 14/28 layers
+Captured 21/28 layers
+Captured 28/28 layers
+Captured prefill: (0, 128, 128, False)
+Captured prefill: (0, 128, 128, True)
+Captured prefill: (128, 128, 256, False)
+Captured prefill: (128, 128, 256, True)
+Captured prefill: (256, 128, 384, False)
+Captured prefill: (256, 128, 384, True)
+Captured prefill: (384, 128, 512, False)
+Captured prefill: (384, 128, 512, True)
+Captured prefill: (512, 128, 640, False)
+Captured prefill: (512, 128, 640, True)
+Captured prefill: (640, 128, 768, False)
+Captured prefill: (640, 128, 768, True)
+Captured Exact Head V3: 1
+Captured Exact Head V3: 2
+Captured Exact Head V3: 3
+Captured Exact Head V3: 4
+Exact MLP group captured: 2 | Layers: 28
+Exact MLP group captured: 3 | Layers: 28
+Exact MLP group captured: 4 | Layers: 28
+Extra prefill graphs: 8
+Extra capture time: 1166.489 ms
+Extra allocated memory: 2.343 MiB
+seed 2 n=2 optimized: 2/2 exact
+Captured 7/28 layers
+Captured 14/28 layers
+Captured 21/28 layers
+Captured 28/28 layers
+Captured prefill: (0, 128, 128, False)
+Captured prefill: (0, 128, 128, True)
+Captured prefill: (128, 128, 256, False)
+Captured prefill: (128, 128, 256, True)
+Captured prefill: (256, 128, 384, False)
+Captured prefill: (256, 128, 384, True)
+Captured prefill: (384, 128, 512, False)
+Captured prefill: (384, 128, 512, True)
+Captured prefill: (512, 128, 640, False)
+Captured prefill: (512, 128, 640, True)
+Captured prefill: (640, 128, 768, False)
+Captured prefill: (640, 128, 768, True)
+Captured batched head: 2
+Captured batched head: 3
+Captured batched head: 4
+Exact MLP group captured: 2 | Layers: 28
+Exact MLP group captured: 3 | Layers: 28
+Exact MLP group captured: 4 | Layers: 28
+Extra prefill graphs: 8
+Extra capture time: 1140.075 ms
+Extra allocated memory: 2.343 MiB
+seed 2 n=2 ablation: 2/2 exact
+Captured 7/28 layers
+Captured 14/28 layers
+Captured 21/28 layers
+Captured 28/28 layers
+Captured prefill: (0, 128, 128, False)
+Captured prefill: (0, 128, 128, True)
+Captured prefill: (128, 128, 256, False)
+Captured prefill: (128, 128, 256, True)
+Captured prefill: (256, 128, 384, False)
+Captured prefill: (256, 128, 384, True)
+Captured prefill: (384, 128, 512, False)
+Captured prefill: (384, 128, 512, True)
+Captured prefill: (512, 128, 640, False)
+Captured prefill: (512, 128, 640, True)
+Captured prefill: (640, 128, 768, False)
+Captured prefill: (640, 128, 768, True)
+Captured Exact Head V3: 1
+Captured Exact Head V3: 2
+Captured Exact Head V3: 3
+Captured Exact Head V3: 4
+Exact MLP group captured: 2 | Layers: 28
+Exact MLP group captured: 3 | Layers: 28
+Exact MLP group captured: 4 | Layers: 28
+Extra prefill graphs: 8
+Extra capture time: 1127.652 ms
+Extra allocated memory: 2.343 MiB
+seed 3 n=8 optimized: 8/8 exact
+Captured 7/28 layers
+Captured 14/28 layers
+Captured 21/28 layers
+Captured 28/28 layers
+Captured prefill: (0, 128, 128, False)
+Captured prefill: (0, 128, 128, True)
+Captured prefill: (128, 128, 256, False)
+Captured prefill: (128, 128, 256, True)
+Captured prefill: (256, 128, 384, False)
+Captured prefill: (256, 128, 384, True)
+Captured prefill: (384, 128, 512, False)
+Captured prefill: (384, 128, 512, True)
+Captured prefill: (512, 128, 640, False)
+Captured prefill: (512, 128, 640, True)
+Captured prefill: (640, 128, 768, False)
+Captured prefill: (640, 128, 768, True)
+Captured batched head: 2
+Captured batched head: 3
+Captured batched head: 4
+Exact MLP group captured: 2 | Layers: 28
+Exact MLP group captured: 3 | Layers: 28
+Exact MLP group captured: 4 | Layers: 28
+Extra prefill graphs: 8
+Extra capture time: 1178.409 ms
+Extra allocated memory: 2.343 MiB
+seed 3 n=8 ablation: 8/8 exact
+Captured 7/28 layers
+Captured 14/28 layers
+Captured 21/28 layers
+Captured 28/28 layers
+Captured prefill: (0, 128, 128, False)
+Captured prefill: (0, 128, 128, True)
+Captured prefill: (128, 128, 256, False)
+Captured prefill: (128, 128, 256, True)
+Captured prefill: (256, 128, 384, False)
+Captured prefill: (256, 128, 384, True)
+Captured prefill: (384, 128, 512, False)
+Captured prefill: (384, 128, 512, True)
+Captured prefill: (512, 128, 640, False)
+Captured prefill: (512, 128, 640, True)
+Captured prefill: (640, 128, 768, False)
+Captured prefill: (640, 128, 768, True)
+Captured Exact Head V3: 1
+Captured Exact Head V3: 2
+Captured Exact Head V3: 3
+Captured Exact Head V3: 4
+Exact MLP group captured: 2 | Layers: 28
+Exact MLP group captured: 3 | Layers: 28
+Exact MLP group captured: 4 | Layers: 28
+Extra prefill graphs: 8
+Extra capture time: 1151.526 ms
+Extra allocated memory: 2.343 MiB
+seed 4 n=8 optimized: 8/8 exact
+Captured 7/28 layers
+Captured 14/28 layers
+Captured 21/28 layers
+Captured 28/28 layers
+Captured prefill: (0, 128, 128, False)
+Captured prefill: (0, 128, 128, True)
+Captured prefill: (128, 128, 256, False)
+Captured prefill: (128, 128, 256, True)
+Captured prefill: (256, 128, 384, False)
+Captured prefill: (256, 128, 384, True)
+Captured prefill: (384, 128, 512, False)
+Captured prefill: (384, 128, 512, True)
+Captured prefill: (512, 128, 640, False)
+Captured prefill: (512, 128, 640, True)
+Captured prefill: (640, 128, 768, False)
+Captured prefill: (640, 128, 768, True)
+Captured batched head: 2
+Captured batched head: 3
+Captured batched head: 4
+Exact MLP group captured: 2 | Layers: 28
+Exact MLP group captured: 3 | Layers: 28
+Exact MLP group captured: 4 | Layers: 28
+Extra prefill graphs: 8
+Extra capture time: 1480.153 ms
+Extra allocated memory: 2.343 MiB
+seed 4 n=8 ablation: 8/8 exact
+ALL EXACT

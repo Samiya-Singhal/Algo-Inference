@@ -1,0 +1,36 @@
+[
+  {
+    "workload":"burst",
+    "traces":10,
+    "requests":132,
+    "exact_requests":132,
+    "exact":true,
+    "median_ttft_speedup":2.3274,
+    "min_ttft_speedup":2.0242,
+    "median_tbt_speedup":null,
+    "min_tbt_speedup":null,
+    "median_makespan_speedup":2.149,
+    "min_makespan_speedup":2.0366,
+    "ttft_win_rate":1.0,
+    "total_exact_head_rows":1449,
+    "total_fallbacks":0,
+    "peak_mib":3986.4575
+  },
+  {
+    "workload":"pressure",
+    "traces":10,
+    "requests":132,
+    "exact_requests":132,
+    "exact":true,
+    "median_ttft_speedup":2.5343,
+    "min_ttft_speedup":1.8649,
+    "median_tbt_speedup":2.1181,
+    "min_tbt_speedup":1.4666,
+    "median_makespan_speedup":2.1666,
+    "min_makespan_speedup":1.8584,
+    "ttft_win_rate":1.0,
+    "total_exact_head_rows":1921,
+    "total_fallbacks":0,
+    "peak_mib":4025.1001
+  }
+]

@@ -3,6 +3,7 @@
   python driver.py --inputs /content/public-inputs.json --out results/practice.json
 """
 import argparse
+import gc
 import json
 import math
 import statistics
@@ -57,7 +58,7 @@ def replay(engine, requests, pressure):
         t = ms()
         if type(tok) is not int:
             raise TypeError("token id must be a Python int")
-        if rid not in budget or len(tokens[rid]) >= budget[rid]:
+        if rid not in released_ids or rid not in budget or len(tokens[rid]) >= budget[rid]:
             raise RuntimeError(f"unexpected commit for {rid}")
         state["calls"][rid] = state["calls"].get(rid, 0) + 1
         if state["calls"][rid] > 8:
@@ -68,6 +69,7 @@ def replay(engine, requests, pressure):
             state["trigger"] = t
 
     released = 0
+    released_ids = set()
     while True:
         if state["trigger"] is not None and held:
             for i, r in held:
@@ -91,10 +93,13 @@ def replay(engine, requests, pressure):
                 raise RuntimeError("pressure trigger never fired")
             break
         released += len(due)
+        released_ids.update(r["request_id"] for r in due)
         state["calls"].clear()
         arrivals = [dict(request_id=r["request_id"], arrival_ms=sched[r["request_id"]],
                          prompt_ids=r["prompt_ids"], output_tokens=r["output_tokens"]) for r in due]
         engine.step(arrivals, emit)
+        if ms() > DEADLINE_S * 1000:
+            raise TimeoutError("replay exceeded 90 s")
         if all(len(tokens[k]) == budget[k] for k in budget) and not pending and not held:
             break
     return tokens, sched, commits
@@ -123,7 +128,13 @@ def metrics(trial, requests, pressure):
 def warmup(ctx, variant):
     reqs = [dict(request_id="w0", arrival_ms=0, prompt_ids=[17] * 32, output_tokens=3),
             dict(request_id="w1", arrival_ms=0, prompt_ids=[21] * 160, output_tokens=3)]
-    replay(make_engine(variant, ctx), reqs, False)
+    engine = make_engine(variant, ctx)
+    replay(engine, reqs, False)
+    del engine
+    import torch
+    torch.cuda.synchronize()
+    gc.collect()
+    torch.cuda.empty_cache()
 
 
 def main():
@@ -136,6 +147,14 @@ def main():
     ap.add_argument("--trials", type=int, default=3)
     args = ap.parse_args()
 
+    if not torch.cuda.is_available() or torch.cuda.device_count() != 1:
+        raise RuntimeError("Use exactly one CUDA GPU")
+    if "T4" not in torch.cuda.get_device_name(0):
+        raise RuntimeError("Use the required NVIDIA T4")
+    if torch.__version__ != "2.12.0+cu126" or transformers.__version__ != "5.15.1":
+        raise RuntimeError("Install the pinned participant-kit environment first")
+    if args.variants.split(",")[0] != "baseline":
+        raise ValueError("Baseline must run first")
     inputs = json.loads(Path(args.inputs).read_text())
     ctx = load_context()
     result = {"environment": {"gpu": torch.cuda.get_device_name(0), "torch": torch.__version__,
@@ -151,6 +170,8 @@ def main():
             warmup(ctx, variant)
             trials, rows = [], []
             for _ in range(args.trials):
+                gc.collect()
+                torch.cuda.empty_cache()
                 engine = make_engine(variant, ctx)
                 torch.cuda.synchronize()
                 torch.cuda.reset_peak_memory_stats()
@@ -164,8 +185,12 @@ def main():
                 exact = sum(tokens[k] == reference[k] for k in reference) / len(reference)
                 rows.append({**metrics(trial, reqs, pressure), "exact": exact, "peak_mib": peak})
                 stats = dict(getattr(engine, "stats", {}))
+                trial["stats"] = stats
+                trial["exact_request_fraction"] = exact
                 trials.append(trial)
                 del engine
+                gc.collect()
+                torch.cuda.empty_cache()
             result["workloads"][wl][variant] = {"trials": trials}
             summary[wl][variant] = {k: statistics.median(r[k] for r in rows) for k in rows[0]}
             summary[wl][variant]["min_exact"] = min(r["exact"] for r in rows)
@@ -174,9 +199,11 @@ def main():
                                 for k, v in summary[wl][variant].items()}, flush=True)
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(result))
+    out.write_text(json.dumps(result, indent=2))
     (out.parent / "summary.json").write_text(json.dumps(summary, indent=2))
     print("wrote", out)
+    if any(v["min_exact"] != 1.0 for w in summary.values() for v in w.values()):
+        raise SystemExit("Correctness failure; inspect raw JSON before interpreting timing")
 
 
 if __name__ == "__main__":

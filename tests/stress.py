@@ -57,11 +57,10 @@ def main():
                 print(f"   {k}: prompt_len={plen} first mismatch at output position {i}")
             bad += len(wrong)
     print("ALL EXACT" if bad == 0 else f"{bad} mismatching requests")
+    if bad:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
     main()
 
-
-if __name__ == "__main__":
-    main()
